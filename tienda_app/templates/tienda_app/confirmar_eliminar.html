@@ -1,0 +1,17 @@
+{% extends "tienda_app/base.html" %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+    <h1>{{ titulo }}</h1>
+
+    <div class="alert alert-warning">
+        ¿Estás segura de que quieres eliminar "{{ object }}"? Esta acción no se puede deshacer.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url prefijo|add:'_list' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+{% endblock %}

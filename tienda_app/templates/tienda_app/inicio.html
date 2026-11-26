@@ -1,16 +1,15 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Tienda Online</title>
-</head>
-<body>
+{% extends "tienda_app/base.html" %}
+
+{% block titulo %}Bienvenida - Tienda Online{% endblock %}
+
+{% block contenido %}
     <h1>Bienvenido a la Tienda Online</h1>
     <p>Busca un producto por su nombre:</p>
 
-    <form action="{% url 'buscar' %}" method="get">
-        <input type="text" name="nombre" placeholder="Ingresa el nombre del producto">
-        <button type="submit">Buscar</button>
+    <form action="{% url 'buscar' %}" method="get" class="mb-4">
+        <input type="text" name="nombre" class="form-control mb-2" placeholder="Ingresa el nombre del producto">
+        <button type="submit" class="btn btn-primary">Buscar</button>
     </form>
-</body>
-</html>
+
+    <p>Usa el menú de arriba para administrar categorías, productos, clientes y pedidos.</p>
+{% endblock %}

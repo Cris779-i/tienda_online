@@ -1,0 +1,22 @@
+{% extends "tienda_app/base.html" %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block contenido %}
+    <h1>{{ titulo }}</h1>
+
+    <table class="table table-bordered w-50">
+        <tbody>
+            {% for etiqueta, valor in datos %}
+                <tr>
+                    <th>{{ etiqueta }}</th>
+                    <td>{{ valor }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url prefijo|add:'_update' object.pk %}" class="btn btn-warning">Editar</a>
+    <a href="{% url prefijo|add:'_delete' object.pk %}" class="btn btn-danger">Eliminar</a>
+    <a href="{% url prefijo|add:'_list' %}" class="btn btn-secondary">Volver a la lista</a>
+{% endblock %}
